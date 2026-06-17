@@ -50,6 +50,7 @@ def get_menu():
 def get_filter_menu():
 
     category_name = request.args.get("category")
+    search = request.args.get("search")
     min_price = request.args.get("min_price")
     max_price = request.args.get("max_price")
     sort = request.args.get("sort", "id")
@@ -57,6 +58,11 @@ def get_filter_menu():
     per_page = request.args.get("per_page", 5, type=int)
 
     query = MenuItem.query
+
+    if search:
+        query = query.filter(MenuItem.name.ilike(
+            f"%{search}%"
+        ))
 
     if category_name:
         category = Category.query.filter(
