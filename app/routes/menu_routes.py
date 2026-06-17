@@ -146,3 +146,12 @@ def delete_menu_item(id):
     db.session.commit()
 
     return {"message": "Deleted"}, 200
+
+# -------------------------
+# GET SINGLE MENU ITEM
+# -------------------------
+@menu_bp.route("/<int:id>", methods=["GET"])
+def get_menu_item(id):
+
+    item = MenuItem.query.get_or_404(id)
+    return menu_schema.dump(item), 200
